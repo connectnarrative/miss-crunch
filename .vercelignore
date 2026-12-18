@@ -1,0 +1,8 @@
+.openai
+.wrangler
+build
+dist
+examples
+scripts
+tests
+worker

@@ -1,34 +1,40 @@
-# Miss Crunch — website source migration
+# Miss Crunch | Cartagena
+See [Office checkout recovery](docs/OFFICE.md) for the current deployment contract and release gates.
 
-The owner supplied a 27 MB `miss-crunch.zip`, containing the existing Next.js website. It has now been recovered and updated locally with Hallacas and Empanadas Árabes in the main Shop and Saturdays section, both at **70,000 COP**.
+Official website source recovered from the user-provided `miss-crunch.zip` on October 14, 2026, and expanded with Hallacas and Empanadas Árabes on the Shop catalogue at COP $70,000 for Hallacas and COP $35,000 for Empanadas Árabes.
 
-**GitHub status:** The updated complete source export `miss-crunch-github-ready-2026-10-14.zip` was successfully created in ChatGPT on October 14, 2026. **The full 124-file source tree has not yet been pushed to this repository**. The current repository contains only migration records, not a deployable site. Do not connect this repository to the existing production Vercel project before the complete tree is imported and its build is verified.
+**This is a GitHub-ready source export, not proof of a live production deployment.** Recheck environment configuration and run a preview before changing the public domain.
 
-## Verified recovered-source facts
+## App structure
 
-- Original Saturday Hallacas are **10 units per package**.
-- Arabic-style empanada package quantity has **not been verified**; display only “per package” until confirmed.
-- Pasteles remain **85,000 COP**; their price was not changed.
-- Main Shop and Saturday price data reference the same `saturdayPrices` constants in the prepared source.
-- Five real user-provided Empanadas Árabes photographs are included.
-- The restored source also retains Cocina, cart, delivery calculations and original photography/video.
+- `app/SiteApp.tsx`: bilingual main website, main Shop, Saturday Specials, cart, WhatsApp order message and delivery UX.
+- `lib/content.ts`: bilingual catalogue, prices, delivery-calculation settings, page copy.
+- `app/CocinaApp.tsx` + `lib/cocina.ts`: separate Cocina meal-kit flows.
+- `app/SaturdayCraving.tsx`: Saturday reminder.
+- `public/assets/`: official photos and video. Empanadas Árabes gallery consists of five optimized photos supplied by the owner.
+- `docs/SPECIALS-SHOP-RELEASE.md`: product policy and unresolved pack-size confirmation.
 
-## Migration instructions
+## Installation
 
-1. Obtain the finished `miss-crunch-github-ready-2026-10-14.zip` from the ChatGPT conversation, unzip locally.
-2. Copy its **contents** (not the ZIP as a single file) into a clone of `connectnarrative/miss-crunch`, preserving `.git` from the clone.
-3. Commit and push to `main`. The ZIP includes `docs/GITHUB-TRANSFER.md` and `docs/SPECIALS-SHOP-RELEASE.md`.
-4. Run `npm ci && npm run build`, then preview the Shop, Saturday reservation, cart and WhatsApp handoff.
-5. Identify and compare the intended existing live website before connecting the GitHub repo to Vercel. Previous Vercel builds used direct source uploads and may differ from this recovered source.
+```bash
+npm ci
+npm run build
+npm start
+```
 
-The connected GitHub write tool supports commits and text/blob writes but cannot ingest the local binary ZIP or source directory directly from this working container. No production alias has been changed.
+Requires Node.js >=22.13.0. For Cloudflare-specific builder, see `scripts/`, `.openai/hosting.json`, and the provided `package.json`; D1 is optional only when appropriate for the feature using it. Never commit production environment secrets.
 
-## October 14 pricing correction and domain
+## Product pricing
 
-- **Hallacas:** 70,000 COP per 10-pack.
-- **Empanadas Árabes:** **35,000 COP** per package (physical count still needs confirmation).
-- **Pasteles:** 85,000 COP per 10-pack (unchanged).
-- **Canonical production URL:** https://misscrunch.vercel.app/ (no hyphen).
-- **Exact existing Vercel project:** `miss_crunch_vercel_website` / `prj_44zv4ruGCozopem0gLyprs8rdvRx`.
-- **Complete updated source prepared:** `miss-crunch-github-ready-2026-10-14-35k.zip`, including `scripts/push-to-github.sh` to import the full files after extracting on the owner's computer.
-- **GitHub repo is not yet deployable** until the complete extracted source is pushed. Do not link a partial repository to production.
+- Hallacas: **70,000 COP**, pack of ten, Saturday pre-order.
+- Empanadas Árabes: **35,000 COP** per package, pack quantity pending Andrea's confirmation; Saturday pre-order.
+- Pasteles: **85,000 COP**, pack of ten (unchanged).
+
+Both new Shop products remain listed in the Saturday section; the shared catalog provides current prices and `saturdayPrices` supplies the historical reference. New Shop orders include a Saturday delivery caveat in the cart and WhatsApp message. All existing non-special products and delivery fees retain their previous values.
+
+## Important production checks
+
+1. Confirm the ZIP is the intended baseline against the current live Vercel website; direct-drop Vercel deployment may have newer changes than this exported source.
+2. Confirm Arabic empanada units per package and preparation/delivery details before declaring catalog complete.
+3. Run desktop/mobile preview and checkout/WhatsApp handoff tests.
+4. Keep the exact public URL **https://misscrunch.vercel.app/**. This differs from `miss-crunch.vercel.app`, which must not be substituted. Connect the GitHub repository to the existing Vercel project serving the no-hyphen URL only after preview verification.
